@@ -1,0 +1,10 @@
+{
+  "name": "window-box プレイグラウンド",
+  "short_name": "window-box",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8ebe6",
+  "theme_color": "#f8ebe6"
+}

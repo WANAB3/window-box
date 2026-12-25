@@ -1,0 +1,9 @@
+node_modules/
+dist-demo/
+.DS_Store
+*.tsbuildinfo
+# Personal avatars: never commit them.
+*.vrm
+demo/models/
+# The face model of the demo, from Google.
+demo/mediapipe/

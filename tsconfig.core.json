@@ -1,0 +1,6 @@
+{
+  // The core must run in any JS runtime: no DOM and no Node types are visible to it here.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022"], "types": [] },
+  "include": ["src/core"]
+}

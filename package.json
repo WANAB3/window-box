@@ -1,0 +1,103 @@
+{
+  "name": "window-box",
+  "version": "0.1.0",
+  "description": "Head-coupled 3D perspective: turns a screen into a window with depth behind it.",
+  "keywords": [
+    "window-box",
+    "head-coupled-perspective",
+    "off-axis-projection",
+    "face-tracking",
+    "gyroscope",
+    "vrm",
+    "live2d",
+    "three",
+    "web-components",
+    "muse",
+    "ai-companion"
+  ],
+  "homepage": "https://github.com/WANAB3/window-box#readme",
+  "bugs": {
+    "url": "https://github.com/WANAB3/window-box/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WANAB3/window-box.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/components/*",
+    "./dist/components-*.js",
+    "./dist/window-box-standalone.mjs",
+    "./src/index.ts",
+    "./src/standalone.ts",
+    "./src/components/*"
+  ],
+  "files": [
+    "dist",
+    "docs",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./inputs": {
+      "types": "./dist/inputs/index.d.ts",
+      "import": "./dist/inputs/index.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./three": {
+      "types": "./dist/three/index.d.ts",
+      "import": "./dist/three/index.js"
+    },
+    "./headless": {
+      "types": "./dist/headless.d.ts",
+      "import": "./dist/window-box-headless.mjs"
+    },
+    "./standalone": {
+      "types": "./dist/standalone.d.ts",
+      "import": "./dist/window-box-standalone.mjs"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && vite build -c vite.bundle.config.ts && vite build -c vite.bundle.config.ts --mode standalone && tsc -p tsconfig.build.json",
+    "build:demo": "vite build -c vite.demo.config.ts",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.core.json",
+    "test": "npx tsx --test 'tests/**/*.test.ts'"
+  },
+  "peerDependencies": {
+    "@mediapipe/tasks-vision": ">=1.5.0",
+    "three": ">=0.150.0"
+  },
+  "peerDependenciesMeta": {
+    "@mediapipe/tasks-vision": {
+      "optional": true
+    },
+    "three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "@pixiv/three-vrm": "^3.7.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "three": "^0.188.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
