@@ -2,12 +2,40 @@
 
 window-box は、見る人の目の位置から「画面を窓とみなしたときの見え方」を計算します。目の位置を知る手段、計算、描画は分かれているので、Web ページにもネイティブアプリにも必要な部分だけを組み込めます。
 
+- [Muse への取り付け方](#muse-への取り付け方)
 - [1. アーキテクチャ](#1-アーキテクチャ)
 - [2. スマートフォンのジャイロ](#2-スマートフォンのジャイロ)
 - [3. Web サイトへの組み込み](#3-web-サイトへの組み込み)
 - [4. ネイティブ／ハイブリッドアプリへの組み込み](#4-ネイティブハイブリッドアプリへの組み込み)
 - [5. 設定の保存と設定画面](#5-設定の保存と設定画面)
 - [6. Muse / AI コンパニオンへの組み込みパターン](#6-muse--ai-コンパニオンへの組み込みパターン)
+
+## Muse への取り付け方
+
+### 1. パッケージマネージャーから直接導入（npm / pnpm / bun）
+
+```sh
+npm install github:WANAB3/window-box
+# または
+pnpm add github:WANAB3/window-box
+bun add github:WANAB3/window-box
+```
+
+ビルド済みの `dist/` を含むので、ビルドは不要です。Three.js 連携（`window-box/three`）を使う場合は `three`、カメラ顔トラッキングを使う場合は `@mediapipe/tasks-vision`（1.5 以降）をあわせて導入してください。
+
+```sh
+npm install three @mediapipe/tasks-vision
+```
+
+### 2. バンドラーなしの Muse / 組み込みサーバー（1ファイル読み込み）
+
+[Releases（v0.1.0）](https://github.com/WANAB3/window-box/releases/tag/v0.1.0) または `dist/` の `window-box-standalone.mjs`（カメラ・Web Components 不要なら `window-box-headless.mjs`）を配置して `<script type="module">` で読み込むだけで動作します。
+
+```html
+<script type="module" src="./vendor/window-box-standalone.mjs"></script>
+```
+
+カメラで顔を追う場合は、MediaPipe のファイルも配置します。詳細は「[6. Muse / AI コンパニオンへの組み込みパターン](#6-muse--ai-コンパニオンへの組み込みパターン)」、概要は [`README.md`](../README.md) にあります。
 
 ## 1. アーキテクチャ
 

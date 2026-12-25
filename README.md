@@ -11,27 +11,32 @@
 - **機種の自動検出**: iPhone・iPad・Android の前面カメラの位置と画面の実寸を、機種から自動で設定
 - **設定**: カメラの位置、画面の角度、ブレ補正を一つの JSON で管理。設定画面付き
 
-## インストール（Muse 等への組み込み）
+## Muse への取り付け方
 
-GitHub から直接入れられます。ビルド済みの `dist/` を含むので、ビルドは不要です。
+### 1. パッケージマネージャーから直接導入（npm / pnpm / bun）
 
 ```sh
 npm install github:WANAB3/window-box
-# または pnpm / bun
+# または
 pnpm add github:WANAB3/window-box
 bun add github:WANAB3/window-box
 ```
 
-`window-box/three` を使うなら `three`、カメラで顔を追うなら `@mediapipe/tasks-vision`（1.5 以降）も追加します。
+ビルド済みの `dist/` を含むので、ビルドは不要です。Three.js 連携（`window-box/three`）を使う場合は `three`、カメラ顔トラッキングを使う場合は `@mediapipe/tasks-vision`（1.5 以降）をあわせて導入してください。
 
 ```sh
 npm install three @mediapipe/tasks-vision
 ```
 
-バンドラーのないプロジェクト（Python・Rust・Go の組み込みサーバーや静的 HTML）では、[Releases（v0.1.0）](https://github.com/WANAB3/window-box/releases/tag/v0.1.0)か `dist/` から次のどちらかを一つ置くだけです。
+### 2. バンドラーなしの Muse / 組み込みサーバー（1ファイル読み込み）
 
-- `window-box-standalone.mjs`: `<window-box>` とカメラを含むすべて
-- `window-box-headless.mjs`: カメラと要素を除いたエンジンと入力
+[Releases（v0.1.0）](https://github.com/WANAB3/window-box/releases/tag/v0.1.0) または `dist/` の `window-box-standalone.mjs`（カメラ・Web Components 不要なら `window-box-headless.mjs`）を配置して `<script type="module">` で読み込むだけで動作します。
+
+```html
+<script type="module" src="./vendor/window-box-standalone.mjs"></script>
+```
+
+カメラで顔を追う場合は、MediaPipe のファイルも配置します。詳細は [`docs/app-embedding.md`](docs/app-embedding.md) の「[6. Muse / AI コンパニオンへの組み込みパターン](docs/app-embedding.md#6-muse--ai-コンパニオンへの組み込みパターン)」にあります。
 
 ## クイックスタート
 
